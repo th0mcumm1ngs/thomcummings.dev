@@ -1,0 +1,12 @@
+.hero {
+    width: 50vw;
+    height: auto;
+}
+
+.page-btn {
+    text-decoration: none;
+    font-size: 1.4rem;
+    color: black;
+    padding: 1rem;
+    background-color: #FAFAFA;
+}

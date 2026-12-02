@@ -9,3 +9,7 @@ def home():
 @app.route('/creations')
 def creations():
     return render_template('creations.html')
+
+@app.route('/captures')
+def captures():
+    return render_template('captures.html')

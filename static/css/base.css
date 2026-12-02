@@ -1,3 +1,28 @@
+@font-face {
+    font-family: "Cascadia Code";
+    src: url("../fonts/CascadiaCode.woff2") format("woff2");
+    font-weight: 200 700;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Libre Caslon Condensed";
+    src: url("../fonts/LibreCaslonCondensed.woff2") format("woff2");
+    font-weight: 400 700;
+    font-display: swap;
+}
+
+:root {
+    --text: #FAFAFA;
+    --background: #AB3118;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
 html {
     font-size: 10px;
     font-family: new-spirit, serif;
@@ -8,10 +33,8 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 h1 {
-    font-size: inherit;
+    font-size: 6rem;
     font-weight: 500;
-    margin: 0;
-    align-self: center;
 }
 
 h2 {
@@ -31,38 +54,93 @@ body {
     box-sizing: border-box;
     margin: 0;
     padding: clamp(5px, 2vw, 20px);
-    gap: 20px;
+    gap: clamp(5px, 2vw, 15px);
 
-    background-color: #AB3118;
+    color: var(--text);
+    background-color: var(--background);
 }
 
-div.header {
+.header {
     display: flex;
     flex-direction: row;
     align-items: center;
-    justify-content: center;
+    justify-content: space-between;
     height: auto;
     gap: 5px;
 
-    font-size: 5em;
-    color: #fafafa;
+    color: var(--text);
+}
+.site-icon {
+    size: auto;
+    max-height: 1.5em;
+    vertical-align: middle;
+    filter: drop-shadow(5px 5px 5px #00000025);
+}
+.header .wordmark {
+    display: flex;
+    align-items: center;
+    gap: 0.2em;
+    font-size: clamp(2rem, 9vw, 5rem);
+    line-height: 1;
+}
+.quicklinks {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.quicklinks img {
+    size: auto;
+    max-height: 2.5rem;
+    vertical-align: middle;
+    filter: brightness(0) invert(1);
+    filter: url(#recolor-rgb);
 }
 
-div.content {
+.wordmark h1 {
+    white-space: nowrap;
+    font-size: inherit;
+    margin: 0;
+    align-self: center;
+}
+
+.page-name::before {
+    content: ".";
+}
+
+/* Compact mode */
+@media (max-width: 750px) {
+    .header .wordmark {
+        font-size: clamp(2rem, 9vw, 5rem);
+    }
+
+    .wordmark h1 {
+        display: flex;
+        flex-direction: column;
+        gap: 0.15em;
+    }
+
+    .page-name {
+        font-size: 0.65em;
+    }
+
+    .page-name::before {
+        content: none;
+    }
+}
+
+.content {
     flex-grow: 1;
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    gap: 10px;
+    padding: 60px;
 
     background-image: url('../img/dot-grid.svg');
     background-repeat: repeat;
     background-size: auto;
 }
 
-img.site-icon {
-    size: auto;
-    max-height: 1.5em;
-    vertical-align: middle;
-    filter: drop-shadow(5px 5px 5px #00000025);
+.footer {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: left;
+    color: rgb(from var(--text) r g b / 50%);
 }

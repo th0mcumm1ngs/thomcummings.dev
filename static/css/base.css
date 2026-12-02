@@ -12,6 +12,11 @@
     font-display: swap;
 }
 
+:root {
+    --text: #FAFAFA;
+    --background: #AB3118;
+}
+
 *,
 *::before,
 *::after {
@@ -53,7 +58,8 @@ body {
     padding: clamp(5px, 2vw, 20px);
     gap: clamp(5px, 2vw, 15px);
 
-    background-color: #AB3118;
+    color: var(--text);
+    background-color: var(--background);
 }
 
 .header {
@@ -64,6 +70,7 @@ body {
     height: auto;
     gap: 5px;
 
+    color: var(--text);
     color: #fafafa;
 }
 .header .wordmark {
@@ -117,7 +124,7 @@ body {
     flex-direction: row;
     align-items: center;
     justify-content: left;
-    color: #fafafa50;
+    color: rgb(from var(--text) r g b / 50%);
 }
 
 .site-icon {

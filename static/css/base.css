@@ -35,6 +35,7 @@ h1, h2, h3, h4, h5, h6 {
 h1 {
     font-size: 6rem;
     font-weight: 500;
+    margin: 0;
 }
 
 h2 {
@@ -83,6 +84,9 @@ body {
     font-size: clamp(2rem, 9vw, 5rem);
     line-height: 1;
 }
+.header .wordmark h1 {
+    font-size: inherit;
+}
 .quicklinks {
     display: flex;
     flex-direction: column;
@@ -94,38 +98,6 @@ body {
     vertical-align: middle;
     filter: brightness(0) invert(1);
     filter: url(#recolor-rgb);
-}
-
-.wordmark h1 {
-    white-space: nowrap;
-    font-size: inherit;
-    margin: 0;
-    align-self: center;
-}
-
-.page-name::before {
-    content: ".";
-}
-
-/* Compact mode */
-@media (max-width: 750px) {
-    .header .wordmark {
-        font-size: clamp(2rem, 9vw, 5rem);
-    }
-
-    .wordmark h1 {
-        display: flex;
-        flex-direction: column;
-        gap: 0.15em;
-    }
-
-    .page-name {
-        font-size: 0.65em;
-    }
-
-    .page-name::before {
-        content: none;
-    }
 }
 
 .content {
